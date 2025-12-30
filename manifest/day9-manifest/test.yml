@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2025-11-11T06:18:10Z"
+  generation: 1
+  labels:
+    name: webapp-pod
+  name: webapp-pod
+  namespace: default
+  resourceVersion: "952"
+  uid: 7d9233f0-5164-4d5b-a160-bb0252966b85
+spec:
+  containers:
+  - image: kodekloud/simple-webapp-mysql
+    imagePullPolicy: Always
+    name: webapp
+    envFrom:
+      - secretRef:
+          name: webapp-secret

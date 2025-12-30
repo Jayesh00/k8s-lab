@@ -1,0 +1,30 @@
+# for demo of HPA you should install/enable metrics-server in your cluster
+# ways to install metrics-server:
+# as add-on in kind cluster: https://kind.sigs.k8s.io/docs/user/addons/#metrics-server
+# using kubectl: kubectl apply -f
+# using helm chart
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-apache-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: php-apache
+  template:
+    metadata:
+      labels:
+        app: php-apache
+    spec:
+      containers:
+        - name: php-apache
+          image: registry.k8s.io/hpa-example
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 200m
+            limits:
+              cpu: 500m

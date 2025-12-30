@@ -1,0 +1,59 @@
+# Kubernetes Deployment
+
+A Deployment manages stateless application workloads by declaring a desired state for Pods and ReplicaSets. Kubernetes ensures the actual cluster state converges to the declared state.
+(A stateless application is one that does not keep client- or session-specific state locally between requests — any instance can handle any request.
+
+Key points
+- No local persistent state: data required across requests is stored externally (DB, object storage, Redis).
+- Ephemeral instances: instances can be created/destroyed without losing important state.
+- Horizontally scalable: easy to add/remove replicas behind a load balancer.
+- Idempotent or tolerant to retries: requests can be retried safely.
+- Examples: web frontends, REST APIs, microservices serving requests.
+- If you need per-instance identity or stable storage, use StatefulSet or external stateful services.
+
+In Kubernetes, Deployments are the common pattern for stateless workloads; use StatefulSets/PersistentVolumes for stateful ones.)
+Key aspects
+- Purpose: declarative updates for Pods and ReplicaSets (scale, rollouts, rollbacks).
+- Core fields:
+  - spec.replicas — desired number of Pod replicas.
+  - spec.selector — label selector that matches Pod template labels.
+  - spec.template — Pod spec (containers, volumes, probes, resources).
+  - spec.strategy — update strategy (RollingUpdate by default, or Recreate).
+
+Common commands
+- kubectl get deployments
+- kubectl describe deployment <name>
+- kubectl rollout status deployment/<name>
+- kubectl rollout history deployment/<name>
+- kubectl rollout undo deployment/<name>
+- kubectl scale deployment/<name> --replicas=<n>
+
+Minimal example
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: example-deploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: example
+  template:
+    metadata:
+      labels:
+        app: example
+    spec:
+      containers:
+      - name: web
+        image: nginx:stable
+        ports:
+        - containerPort: 80
+
+Best practices
+
+Define liveness and readiness probes.
+Set resource requests and limits.
+Use labels and selectors consistently.
+Store config in ConfigMaps/Secrets.
+Prefer RollingUpdate for zero-downtime deploys and use rollout commands to monitor.

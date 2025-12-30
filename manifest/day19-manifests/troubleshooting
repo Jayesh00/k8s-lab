@@ -1,0 +1,76 @@
+Troubleshooting k8s cluster resources 
+--------------------------------------------------------------------------------------------
+kubectl cluster-info 
+kubectl get nodes
+kubectl describe nodes <node-name>
+
+
+looks for Events below are the common node conditions that can affect pod scheduling and performance:
+NodeHasDiskPressure - issue with disk space
+NodeHasSufficientMemory - issue with memory
+NodeHasSufficientPID - issue with process IDs
+NetworkUnavailable   - issue with kube-proxy or CNI plugin
+NodeReady - node is healthy and ready to accept pods
+
+#Detailed information of cluster since it was created 
+kubectl cluster-infor dump
+
+#how to stored events logs permnanently by default you can view events of last 1 hour 
+Sidecar streaming strategy 
+
+--------------------------------
+issues with kubelet service
+systemctl status kubelet
+journalctl -u kubelet -xe
+--------------------------------
+
+
+
+
+Troubleshooting k8s Applications
+--------------------------------------------------------------------------------------------
+
+kubectl get pods -A
+if pod is failing , you wull see the status as CrashLoopBackOff (issue with cluster resources) , Error(application , readniessprobes) , ImagePullBackOff etc
+or you can describe the pod to get more information
+kubectl describe pod <pod-name> -n <namespace>
+kubectl logs <pod-name> -n <namespace>
+
+
+
+Troubleshooting Network resources 
+--------------------------------------------------------------------------------------------
+
+incase of network issues you can check the following commands
+kubectl get svc -A
+kubectl get ingress -A
+kubectl get networkpolicy -A
+
+there could be issue with cloud load balancer or ingress controller
+
+check cloudtrial , cloud watch logs for more information for AWS ALB issues
+
+
+
+
+Troubleshooting Security resources 
+--------------------------------------------------------------------------------------------
+most common issues with security resources are with RBAC permissions
+kubectl get clusterrolebindings
+kubectl get rolebindings -A 
+kubectl describe clusterrolebinding <binding-name>
+kubectl describe rolebinding <binding-name> -n <namespace>
+
+
+Authentication issues could be with service account tokens
+auth - kube config 
+kubectl config view
+kubectl config current-context
+
+to switch context 
+
+kubectl config use-context <context-name>
+
+
+kubectl auth can-i delete deployment 
+kubectl auth whoami 

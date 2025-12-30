@@ -1,0 +1,13 @@
+apiversion: storage.k8s.io/v1 
+kind: StorageClass
+metadata:
+  name: gp3
+provisioner: kubernetes.io/aws-ebs  # provisioner for AWS EBS , Drivers for other cloud providers will be different, plugins for other providers can be found at https://kubernetes.io/docs/concepts/storage/storage-classes/#provisioner-plugins
+parameters:
+  type: gp3                      # volume type
+  fsType: ext4                   # file system type
+  encrypted: "true"              # encrypt the volume
+  iopsPerGB: "10"                # IOPS per GB
+  throughput: "125"              # throughput in MiB/s
+VolumeBindingMode: WaitForFirstConsumer   # volume binding mode
+allowVolumeExpansion: true               # allow volume expansion

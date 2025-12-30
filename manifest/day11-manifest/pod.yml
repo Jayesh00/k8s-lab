@@ -1,0 +1,15 @@
+apiversion: v1 
+kind: Pod
+metadata:
+  name: pod-with-pvc
+spec:
+  volumes: 
+    - name: gp3-volume
+      persistentVolumeClaim:
+        claimName: pvc-for-gp3-vol
+  containers:
+    - name: pod-with-pvc
+      image: ubuntu:latest
+      volumeMounts:
+        - mountPath: "/mnt/gp3-vol"
+          name: gp3-volume

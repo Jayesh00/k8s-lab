@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-with-emptydir-vol
+spec:
+  volumes:
+    - name: shared-data
+      emptyDir: {}          # mount is created inside Pod / container
+  containers:
+    - name : busybox-container
+      image: busybox
+      command: ["/bin/sh", "-c", "echo Hello Kubernetes! > /tmp/data/message.txt && sleep 3600"]
+      volumeMounts:
+        - name: shared-data
+          mountPath: /tmp/data   # mountPath inside container
+    - name : nginx-container
+      image: nginx
+      command: ["/bin/sh", "-c", "cat /mnt/data/message.txt && sleep 3600"]
+      volumeMounts:
+        - name: shared-data
+          mountPath: /mnt/data   # mountPath inside container

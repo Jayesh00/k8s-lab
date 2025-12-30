@@ -1,0 +1,27 @@
+# to check rollout status: kubectl rollout status deployment/nginx-deployment
+# to update the deployment: kubectl apply -f manifest/day2-manifest/nginx-deployment-updated.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec: 
+  strategy:
+    type: RollingUpdate # recreate or rollingupdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine    # changed from nginx:latest to nginx:alpine
+          ports:
+            - containerPort: 80

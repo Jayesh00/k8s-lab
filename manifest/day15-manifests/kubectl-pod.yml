@@ -1,0 +1,17 @@
+apiversion: v1
+kind: Pod
+metadata:
+  name: filegator-pod
+  namespace: dev-ns
+spec:
+  containers:
+  - name: filegator-pod
+    image: bibibwilson/docker-kubectl
+    resources:
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+      requests:
+        memory: "64Mi"
+        cpu: "250m"
+  ServiceAccountName: dev-serviceaccount

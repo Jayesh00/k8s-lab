@@ -1,0 +1,56 @@
+kubernetes by default comes with monitoring service called matrix-server 
+matrix-server you need enable it manually 
+
+
+#how to check if matrix server is enabled or not 
+
+kubectl top --help 
+kubectl top pods -A
+kubectl top nodes 
+
+#ways to install matrix-server 
+1. download manifest
+2. addon (minikube) 
+
+minikube addons enable metrics-server
+minikube addons list 
+
+#now run kubectl top
+
+kubectl top pods -A
+
+# logging is information related CRUD
+# metrics is real time information 
+
+kubectl top pods -A --sort-by=cpu  # sort your pods by cpu utilization 
+
+------------------------------------------------------------------------------------------------
+
+
+kubectl get events 
+
+vi namespace.yml
+vi deploy.yml
+
+kubectl apply -f 
+
+kubectl get events 
+
+
+------------------------------------------------------------------------------------------------
+
+For timeseries data , like you need cpu usage of node for 3 months 
+then you need monitoring service like splunk , prometheus 
+
+------------------------------------------------------------------------------------------------
+
+Logs at container or Pod level in that case 
+
+kubectl logs <pod_name>
+kubectl logs <pod_name> -c <container_name> # incase of multi-container pod
+kubectl logs <pod_name> -c <container_name> -f # in following mode 
+
+kubectl logs <pod_name> --since=180s
+                        --timestamps=true
+
+stdout - kubectl logs <pod_name>

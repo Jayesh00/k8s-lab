@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stress-pod
+spec:
+  containers:
+    - name: 
+
+# kubectl run -i --tty stress-pod --image=busybox --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- https://svc-endpoint;  done" 

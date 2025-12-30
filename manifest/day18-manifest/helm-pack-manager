@@ -1,0 +1,84 @@
+https://github.com/kbindesh/eks-bootcamp/blob/master/18-helm.md
+
+helm search hub phpipam 
+URL                                                     CHART VERSION   APP VERSION     DESCRIPTION                                       
+https://artifacthub.io/packages/helm/phpipam/ph...      1.0.1           1.5             phpipam server                                    
+https://artifacthub.io/packages/helm/phpipam-he...      1.0.12          1.7.3           phpipam is an open-source web IP address manage...
+https://artifacthub.io/packages/helm/vquie/phpipam      1.0.3           1.5.2           phpipam is an open-source web IP address manage...
+https://artifacthub.io/packages/helm/digitalhub...      0.1.1           1.5x            A Helm chart for phpIpam - Open source IP addre...
+https://artifacthub.io/packages/helm/stackhelm/...      0.1.2           1.5.2           A IPAM Platform written in PHP                    
+
+controlplane ~ ➜  helm repo list 
+Error: no repositories to show
+
+---------------------------------------------------------------------------
+
+to get values , charts etc use below helm commands
+
+# to check revision history 
+helm list <namespace>
+NAME            NAMESPACE       REVISION        UPDATED                                 STATUS       CHART                   APP VERSION
+my-wordpress    default         1               2025-12-08 15:06:45.073279769 +0000 UTC deployed     wordpress-28.0.2        6.9.0
+
+
+helm get manifests my-wordpress
+helm get values my-wordpress
+helm get notes my-wordpress
+helm get all my-wordpress
+--------------------------------for custom values ---------------------------------------------------------------------------
+two ways 
+
+1. helm install -f custom-values.yaml <chart-name> <repo/chart-name>
+2  helm install bitnami/wordpress --version 28.0.2 --set kubeversion=1.27.3
+
+
+--------------------------------------------------------------------------------------------------
+
+# how to create your own helm chart , raw structure or skeleton use below command (scaffolding)
+
+helm create <chart-name> --help 
+
+helm create --help 
+
+This command creates a chart directory along with the common files and
+directories used in a chart.
+
+For example, 'helm create foo' will create a directory structure that looks
+something like this:
+
+    foo/
+    ├── .helmignore   # Contains patterns to ignore when packaging Helm charts.
+    ├── Chart.yaml    # Information about your chart
+    ├── values.yaml   # The default values for your templates
+    ├── charts/       # Charts that this chart depends on
+    └── templates/    # The template files
+        └── tests/    # The test files
+        
+---------------------------------------------------------------------------
+controlplane ~ ➜  helm create mychart
+Creating mychart
+
+controlplane ~ ➜  ls
+LICENSE  mychart  README.md
+
+controlplane ~ ➜  ls mychart/
+charts  Chart.yaml  templates  values.yaml
+
+---------------------------------------------------------------------------
+# how to check syntax of helm chart templates
+
+helm lint
+==> Linting .
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+---------------------------------------------------------------------------
+
+# how to dry run /test your helm chart templates without installing
+
+helm template
+Error: "helm template" requires at least 1 argument
+
+Usage:  helm template [NAME] [CHART] [flags]
+

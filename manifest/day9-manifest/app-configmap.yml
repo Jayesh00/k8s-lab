@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-configmap
+data:
+  db_name: "pets"
+  env: "development"
+  log_dir: "/var/logs/app"
+
+
+  #imprt this configmap in pod as env variable or volume

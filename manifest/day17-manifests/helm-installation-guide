@@ -1,0 +1,106 @@
+https://helm.sh/docs/intro/install/
+
+
+Installation from script
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+$ chmod 700 get_helm.sh
+$ ./get_helm.sh
+
+
+helm version
+helm --help
+The Kubernetes package manager
+
+Common actions for Helm:
+
+- helm search:    search for charts
+- helm pull:      download a chart to your local directory to view
+- helm install:   upload the chart to Kubernetes
+- helm list:      list releases of charts
+
+
+| Operating System | Cache Path                | Configuration Path             | Data Path               |
+|------------------|---------------------------|--------------------------------|-------------------------|
+| Linux            | $HOME/.cache/helm         | $HOME/.config/helm             | $HOME/.local/share/helm |
+| macOS            | $HOME/Library/Caches/helm | $HOME/Library/Preferences/helm | $HOME/Library/helm      |
+| Windows          | %TEMP%\helm               | %APPDATA%\helm                 | %APPDATA%\helm          |
+
+
+-------------------------------------------------------------------------
+By default it will pull charts from artifactshub.io
+
+helm search --help 
+
+Search provides the ability to search for Helm charts in the various places
+they can be stored including the Artifact Hub and repositories you have added.
+Use search subcommands to search different locations for charts.
+
+Usage:
+  helm search [command]
+
+
+example - 
+ helm search hub phpipam 
+URL                                                     CHART VERSION   APP VERSION     DESCRIPTION                                       
+https://artifacthub.io/packages/helm/phpipam/ph...      1.0.1           1.5             phpip
+
+---------------------------------------------------------------------
+
+controlplane ~ ➜  helm repo add bitnami https://charts.bitnami.com/bitnami
+"bitnami" has been added to your repositories
+
+controlplane ~ ➜  helm repo list
+NAME    URL                               
+bitnami https://charts.bitnami.com/bitnami
+
+helm repo --help 
+
+----------------------------------------------------------------------
+helm search repo wordpress
+NAME                    CHART VERSION   APP VERSION     DESCRIPTION                                       
+bitnami/wordpress       28.0.2          6.9.0           WordPress is the world's most popular blogging ...
+bitnami/wordpress-intel 2.1.31          6.1.1           DEPRECATED WordPress for Intel is the most popu...
+
+helm search repo wordpress --versions 
+
+-----------------------------------------------------------------------
+
+kubectl create nsamespace helm-labs
+
+helm install my-wordpress bitnami/wordpress --version 28.0.2 --namespace=helm-labs
+
+helm list 
+
+helm get manifests my-wordpress 
+
+helm get values my-wordpress
+USER-SUPPLIED VALUES:
+null
+
+exmaple -
+
+controlplane ~ ➜  kubectl get pods 
+NAME                            READY   STATUS    RESTARTS   AGE
+my-wordpress-7c9c97c957-zf2z9   0/1     Pending   0          2m7s
+my-wordpress-mariadb-0          0/1     Pending   0          2m7s
+
+controlplane ~ ➜  kubectl get svc 
+NAME                            TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                      AGE
+kubernetes                      ClusterIP      172.20.0.1       <none>        443/TCP                      70m
+my-wordpress                    LoadBalancer   172.20.243.154   <pending>     80:32551/TCP,443:31797/TCP   2m14s
+my-wordpress-mariadb            ClusterIP      172.20.129.38    <none>        3306/TCP                     2m14s
+my-wordpress-mariadb-headless   ClusterIP      None             <none>        3306/TCP                     2m14s
+
+controlplane ~ ➜  helm list
+NAME            NAMESPACE       REVISION        UPDATED                                 STATUS       CHART                   APP VERSION
+my-wordpress    default         1               2025-12-04 15:38:39.86029813 +0000 UTC  deployed     wordpress-28.0.2        6.9.0
+
+
+
+------------------------Edit default values -----------------------
+
+helm install release-name <chart_name> --set wordpresslastname: --set wordpressusermail:
+
+OR
+
+helm install release-name <chart_name> --values=values.yml
